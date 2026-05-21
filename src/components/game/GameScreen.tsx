@@ -28,21 +28,16 @@ const GameScreen: React.FC<GameScreenProps> = ({
   const [showMobileHint, setShowMobileHint] = useState(false);
   const hintRef = useRef<HTMLDivElement | null>(null);
 
-  // Close on click outside
+  // Close on Escape (optional, keeps keyboard support)
   useEffect(() => {
     if (!showMobileHint) return;
-    function handleClick(e: MouseEvent) {
-      if (hintRef.current && !hintRef.current.contains(e.target as Node)) {
-        setShowMobileHint(false);
-      }
-    }
+
     function handleEsc(e: KeyboardEvent) {
       if (e.key === 'Escape') setShowMobileHint(false);
     }
-    document.addEventListener('mousedown', handleClick);
+
     document.addEventListener('keydown', handleEsc);
     return () => {
-      document.removeEventListener('mousedown', handleClick);
       document.removeEventListener('keydown', handleEsc);
     };
   }, [showMobileHint]);
@@ -89,10 +84,11 @@ const GameScreen: React.FC<GameScreenProps> = ({
                 {showMobileHint && (
                   <div
                     id="mobile-hint-box"
-                    ref={hintRef}
                     className="fixed inset-0 z-50 flex items-center justify-center px-4"
+                    onClick={() => setShowMobileHint(false)}  // click on backdrop closes
                   >
                     <div
+                      ref={hintRef}
                       className="max-w-md w-72 p-4 rounded-xl shadow-lg backdrop-blur-md bg-white/80 border border-white/20 text-gray-900 dark:text-white text-base whitespace-pre-line relative"
                       style={{
                         boxShadow: '0 8px 32px 0 rgba(31, 38, 135, 0.37)',
@@ -100,11 +96,12 @@ const GameScreen: React.FC<GameScreenProps> = ({
                         WebkitBackdropFilter: 'blur(10px)',
                         border: '1px solid rgba(255, 255, 255, 0.18)',
                       }}
+                      onClick={(e) => e.stopPropagation()}  // prevent closing when clicking inside box
                     >
                       {album.small_text}
                       <button
                         type="button"
-                        className="block ml-auto mt-2 text-xs text-blue-700 underline"
+                        className="block ml-auto mt-2 text-xs "
                         onClick={() => setShowMobileHint(false)}
                         aria-label="Close hint"
                       >
@@ -117,7 +114,7 @@ const GameScreen: React.FC<GameScreenProps> = ({
             ) : (
               <Tooltip.Root delayDuration={0}>
                 <Tooltip.Trigger asChild>
-                  <button type="button" className="cursor-help bg-transparent border-none p-0 m-0 align-middle focus:outline-none">
+                  <button type="button" className="cursor-help bg-transparent border-none p-0 m-0 align-middle focus:outline-none ">
                     <span role="img" aria-label="Hint">💡</span>
                   </button>
                 </Tooltip.Trigger>

@@ -5,13 +5,14 @@ interface IPodScreenProps {
   title: string;
   children: React.ReactNode;
   showIcons?: boolean;
+  padded?: boolean;
 }
 
-const IPodScreen: React.FC<IPodScreenProps> = ({ title, children, showIcons = true }) => {
+const IPodScreen: React.FC<IPodScreenProps> = ({ title, children, showIcons = true, padded = true }) => {
   return (
-    <div className="ipod-screen w-full aspect-[3/3.2] md:aspect-[3/3]">
+    <div className="ipod-screen w-full aspect-[3/3.2] md:aspect-[3/3] flex flex-col">
       {/* Header bar */}
-      <div className="ipod-header">
+      <div className="ipod-header shrink-0">
         <span className="truncate">{title}</span>
         {showIcons && (
           <div className="flex items-center gap-1.5">
@@ -22,7 +23,7 @@ const IPodScreen: React.FC<IPodScreenProps> = ({ title, children, showIcons = tr
       </div>
 
       {/* Content area */}
-      <div className="p-4 h-[calc(100%-2.5rem)] overflow-hidden">
+      <div className={`flex-1 min-h-0 overflow-hidden${padded ? ' p-4' : ''}`}>
         {children}
       </div>
     </div>

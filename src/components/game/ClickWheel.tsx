@@ -4,6 +4,7 @@ interface ClickWheelProps {
   value: number;
   onChange: (value: number) => void;
   onCenterClick: () => void;
+  onMenuClick?: () => void;
   centerLabel?: string;
   gameState?: string;
   min?: number;
@@ -15,6 +16,7 @@ const ClickWheel: React.FC<ClickWheelProps> = ({
   value,
   onChange,
   onCenterClick,
+  onMenuClick,
   centerLabel = "SELECT",
   min = 0,
   max = 10,
@@ -205,9 +207,14 @@ const ClickWheel: React.FC<ClickWheelProps> = ({
       )}
 
       {/* Direction labels */}
-      {gameState !== 'playing' && <span className={`absolute top-3 left-1/2 -translate-x-1/2 text-xs font-semibold text-secondary-foreground/70 select-none  ${disabled ? 'opacity-50 cursor-not-allowed' : 'cursor-grab'}`}>
-        MENU
-      </span>}
+      {gameState !== 'playing' && (
+        <button
+          className="absolute top-3 left-1/2 -translate-x-1/2 text-xs font-semibold text-secondary-foreground/70 select-none cursor-pointer hover:text-secondary-foreground transition-colors"
+          onClick={(e) => { e.stopPropagation(); onMenuClick?.(); }}
+        >
+          MENU
+        </button>
+      )}
       {gameState !== 'playing' && <span className={`absolute bottom-3 left-1/2 -translate-x-1/2 text-lg text-secondary-foreground/70 select-none  ${disabled ? 'opacity-50 cursor-not-allowed' : 'cursor-grab'}`}>
         ▶❚❚
       </span>}
